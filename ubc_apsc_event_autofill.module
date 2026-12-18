@@ -1,26 +1,30 @@
 <?php
 
+/**
+ * @file
+ * Attaches the autofill library to the event node forms.
+ */
+
 use Drupal\Core\Form\FormStateInterface;
 
 /**
  * Implements hook_form_alter().
  */
-function ubc_apsc_event_autofill_form_alter(&$form, FormStateInterface $form_state, $form_id) {
-  if ($form_id == 'node_ubc_event_form' || $form_id == 'node_ubc_event_edit_form') {
+function ubc_apsc_event_autofill_form_alter(array &$form, FormStateInterface $form_state, $form_id): void {
+  if (in_array($form_id, ['node_ubc_event_form', 'node_ubc_event_edit_form'], TRUE)) {
     $form['#attached']['library'][] = 'ubc_apsc_event_autofill/autofill';
   }
 }
 
 /**
- * Implements hook_update_projects_alter(&$projects).
- * Alter the list of projects before fetching data and comparing versions.
+ * Implements hook_update_projects_alter().
  *
- * Hide projects from the list to avoid "No available releases found" warnings on the available updates report
+ * Hides this site-specific module from the available updates report to avoid
+ * "No available releases found" warnings.
  *
  * @see \Drupal\update\UpdateManager::getProjects()
  * @see \Drupal\Core\Utility\ProjectInfo::processInfoList()
  */
-function ubc_apsc_event_autofill_update_projects_alter(&$projects) {
-  // Hide a site-specific module from the list.
+function ubc_apsc_event_autofill_update_projects_alter(array &$projects): void {
   unset($projects['ubc_apsc_event_autofill']);
 }
